@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07111f" />
+  <meta name="description" content="HACKER C — learn cybersecurity through practical, guided learning paths." />
+  <title>HACKER C — Learn Cybersecurity</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="HACKER C home">
+        <span class="brand-mark">H<span>C</span></span>
+        <span class="brand-name">HACKER<span>C</span></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#overview"><span class="nav-icon">⌂</span> Overview</a>
+        <a class="nav-link" href="#learning-map"><span class="nav-icon">⌘</span> Learning paths</a>
+        <a class="nav-link" href="#how-it-works"><span class="nav-icon">▤</span> How it works</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="status-card"><span class="status-dot"></span><div><b>Learning mode</b><small>Build skills. Stay legal.</small></div></div>
+        <div class="side-foot">HACKER C <span>·</span> LEARN WITH PURPOSE</div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="overview">
+      <header class="topbar">
+        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">☰</button>
+        <div class="breadcrumb">LEARNING SPACE <span>/</span> <b>OVERVIEW</b></div>
+        <div class="top-right"><span class="live-pill"><i></i> PLATFORM PREVIEW</span><div class="avatar">C</div></div>
+      </header>
+
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> YOUR CYBERSECURITY JOURNEY STARTS HERE</div>
+          <h1>Understand the system.<br><span>Learn to protect it.</span></h1>
+          <p>Build real cybersecurity knowledge one step at a time. Follow guided paths, practise in safe environments, and track what you learn.</p>
+          <a class="primary-button" href="#learning-map">Explore learning paths <span>↗</span></a>
+        </div>
+        <div class="hero-art" aria-label="Abstract cybersecurity illustration">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="shield"><div class="shield-inner">⌑</div><span class="shield-check">✓</span></div>
+          <span class="art-tag tag-top">SYSTEM STATUS <b>● SECURE</b></span>
+          <span class="art-tag tag-bottom">KNOWLEDGE IS YOUR FIRST DEFENCE</span>
+          <span class="art-cross cross-one">+</span><span class="art-cross cross-two">+</span>
+        </div>
+      </section>
+
+      <section class="welcome-row">
+        <div><div class="section-kicker">THE TRAINING GROUND</div><h2 id="learning-map">Choose your learning path</h2><p class="section-sub">Every path has its own lessons, practice tasks, and progress milestones.</p></div>
+        <div class="path-count"><strong>06</strong><span>STARTER PATHS</span></div>
+      </section>
+
+      <section class="path-grid" id="path-grid" aria-label="Cybersecurity learning paths">
+        <article class="path-card featured" data-path="linux">
+          <div class="card-top"><span class="path-icon terminal-icon">$_</span><span class="level beginner">BEGINNER</span></div>
+          <div class="card-art linux-art"><span>01</span><div class="terminal-window"><div class="terminal-head"><i></i><i></i><i></i></div><p><b>user@hacker-c</b>:~$ whoami</p><p class="terminal-green">learning_linux<span>_</span></p></div></div>
+          <h3>Linux Foundations</h3><p>Understand the command line, files, permissions, users, and the basics of securing a Linux system.</p>
+          <div class="card-meta"><span>◷  Beginner friendly</span><span>06 modules</span></div>
+          <button class="card-button" data-open="linux">Explore path <span>→</span></button>
+        </article>
+        <article class="path-card" data-path="web">
+          <div class="card-top"><span class="path-icon web-icon">⌘</span><span class="level beginner">BEGINNER</span></div>
+          <div class="card-art web-art"><span>02</span><div class="browser-art"><div class="browser-bar"><i></i><i></i><i></i></div><div class="browser-lines"><b></b><i></i><i></i><em></em></div><div class="browser-lock">⌑</div></div></div>
+          <h3>Web Security Basics</h3><p>Learn how websites work, common security weaknesses, and the principles behind safer applications.</p>
+          <div class="card-meta"><span>◷ Beginner friendly</span><span>06 modules</span></div>
+          <button class="card-button" data-open="web">Explore path <span>→</span></button>
+        </article>
+        <article class="path-card" data-path="network">
+          <div class="card-top"><span class="path-icon network-icon">⌁</span><span class="level beginner">BEGINNER</span></div>
+          <div class="card-art network-art"><span>03</span><div class="network-nodes"><i></i><i></i><i></i><i></i><b></b></div></div>
+          <h3>Network Essentials</h3><p>Explore IP addresses, ports, protocols, network devices, and how to recognise suspicious traffic.</p>
+          <div class="card-meta"><span>◷ Beginner friendly</span><span>06 modules</span></div>
+          <button class="card-button" data-open="network">Explore path <span>→</span></button>
+        </article>
+        <article class="path-card" data-path="ethical">
+          <div class="card-top"><span class="path-icon ethical-icon">⛨</span><span class="level intermediate">FOUNDATION</span></div>
+          <div class="card-art ethical-art"><span>04</span><div class="target-rings"><i></i><i></i><b>✓</b></div></div>
+          <h3>Ethical Hacking</h3><p>Study the authorised security testing process, scope, reconnaissance concepts, and responsible reporting.</p>
+          <div class="card-meta"><span>◷ Guided learning</span><span>06 modules</span></div>
+          <button class="card-button" data-open="ethical">Explore path <span>→</span></button>
+        </article>
+        <article class="path-card" data-path="forensics">
+          <div class="card-top"><span class="path-icon forensic-icon">⌕</span><span class="level intermediate">FOUNDATION</span></div>
+          <div class="card-art forensic-art"><span>05</span><div class="file-stack"><i>FILE_01</i><i>LOG_02</i><i>TRACE_03</i></div></div>
+          <h3>Digital Forensics</h3><p>Discover digital evidence, basic investigation workflows, file metadata, and evidence integrity.</p>
+          <div class="card-meta"><span>◷ Guided learning</span><span>06 modules</span></div>
+          <button class="card-button" data-open="forensics">Explore path <span>→</span></button>
+        </article>
+        <article class="path-card" data-path="defence">
+          <div class="card-top"><span class="path-icon defence-icon">◈</span><span class="level intermediate">FOUNDATION</span></div>
+          <div class="card-art defence-art"><span>06</span><div class="phone-art"><div>●</div><b>DEVICE<br>PROTECTED</b><i>••••••••</i></div></div>
+          <h3>Device & Mobile Safety</h3><p>Learn practical ways to protect phones, accounts, Wi-Fi connections, and personal data.</p>
+          <div class="card-meta"><span>◷ Guided learning</span><span>06 modules</span></div>
+          <button class="card-button" data-open="defence">Explore path <span>→</span></button>
+        </article>
+      </section>
+
+      <section class="principles" id="how-it-works">
+        <div><span class="principle-number">01 / LEARN</span><h3>Clear explanations</h3><p>Build understanding before moving to more advanced ideas.</p></div>
+        <div><span class="principle-number">02 / PRACTISE</span><h3>Safe exercises</h3><p>Apply concepts in controlled labs and authorised environments.</p></div>
+        <div><span class="principle-number">03 / PROGRESS</span><h3>Track your growth</h3><p>Complete modules, test your knowledge, and keep moving forward.</p></div>
+      </section>
+      <footer><span>© 2026 HACKER C</span><span>KNOWLEDGE · PRACTICE · RESPONSIBILITY</span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="path-modal" aria-hidden="true">
+    <section class="path-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" id="modal-close" aria-label="Close">×</button>
+      <div class="modal-kicker">HACKER C / LEARNING PATH</div>
+      <div class="modal-icon" id="modal-icon">$_</div>
+      <h2 id="modal-title">Linux Foundations</h2>
+      <p id="modal-description"></p>
+      <div class="modal-info"><span id="modal-level">BEGINNER</span><span>06 MODULES</span><span>SELF-PACED</span></div>
+      <div class="module-list" id="module-list"></div>
+      <p class="modal-note">This path is being prepared. Your progress will be saved on this device as lessons become available.</p>
+      <button class="primary-button modal-action" id="start-path">Start this path <span>→</span></button>
+    </section>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
