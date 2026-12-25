@@ -1,3 +1,5 @@
+window.HACKER_C_COURSES = {};
+
 /*
   HACKER C course content registry.
 
@@ -31,5 +33,6 @@
       }
     ]
   };
+
+  Add course assignments after this file's initial empty registry declaration.
 */
-window.HACKER_C_COURSES = {};
