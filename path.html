@@ -11,6 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="path.css">
+  <script src="course-data.js" defer></script>
   <script src="path.js" defer></script>
 </head>
 <body class="path-page">
@@ -81,23 +82,9 @@
           <button class="lesson-close" id="close-lesson" type="button">Close preview ×</button>
         </div>
         <div class="lesson-preview-layout">
-          <article class="lesson-preview-main">
-            <div class="lesson-placeholder-banner"><span class="placeholder-icon">＋</span><div><b>This is the lesson page structure.</b><p>There is no lesson text here yet. When you send your course, I'll place your actual material into this layout.</p></div></div>
-            <div class="lesson-block">
-              <div class="block-number">01</div><div><div class="block-kicker">LEARNING OBJECTIVE</div><h3>What the learner should understand</h3><p>Your lesson objectives will be displayed here, based on the outcomes in your course material.</p></div>
-            </div>
-            <div class="lesson-block">
-              <div class="block-number">02</div><div><div class="block-kicker">LESSON MATERIAL</div><h3>Explanation and learning resources</h3><p>This area can hold structured text, illustrations, diagrams, video, code examples, downloadable resources or other material your course requires.</p></div>
-            </div>
-            <div class="lesson-block">
-              <div class="block-number">03</div><div><div class="block-kicker">PRACTICE</div><h3>Activities and practical tasks</h3><p>Exercises and activities will be placed here where they are part of your course.</p></div>
-            </div>
-            <div class="lesson-block">
-              <div class="block-number">04</div><div><div class="block-kicker">KNOWLEDGE CHECK</div><h3>Quiz or assessment</h3><p>Questions, feedback and completion rules will be configured from the assessment material you provide.</p></div>
-            </div>
-          </article>
+          <article class="lesson-preview-main"><div id="lesson-content"></div></article>
           <aside class="lesson-preview-side">
-            <div class="side-info-card"><span class="aside-label">LESSON STATUS</span><b>Waiting for content</b><p>This lesson becomes active when its actual content has been added.</p></div>
+            <div class="side-info-card"><span class="aside-label">LESSON STATUS</span><b id="lesson-side-status">Waiting for content</b><p>This lesson becomes active when its actual content has been added.</p></div>
             <div class="side-info-card"><span class="aside-label">COURSE STRUCTURE</span><b>Flexible lesson components</b><p>Not every lesson needs the same combination of text, media, practical work or quizzes.</p></div>
             <div class="safe-practice-note"><span>✓</span><p>Where a course includes security exercises, we'll keep the activities within legal, authorised practice environments.</p></div>
           </aside>
