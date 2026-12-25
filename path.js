@@ -3,7 +3,15 @@
   const rawSlot = Number(params.get("slot") || 1);
   const slot = Number.isInteger(rawSlot) && rawSlot >= 1 && rawSlot <= 6 ? rawSlot : 1;
   const slotLabel = "COURSE SPACE " + String(slot).padStart(2, "0");
-  const registry = window.HACKER_C_COURSES || {};
+  const baseRegistry = window.HACKER_C_COURSES || {};
+  let savedRegistry = {};
+  try {
+    const saved = JSON.parse(localStorage.getItem("hackerc-user-courses-v1") || "{}");
+    if (saved && typeof saved === "object" && !Array.isArray(saved)) savedRegistry = saved;
+  } catch {
+    savedRegistry = {};
+  }
+  const registry = { ...baseRegistry, ...savedRegistry };
   const course = registry[slot] || null;
   const hasCourse = Boolean(course && Array.isArray(course.modules) && course.modules.length > 0);
   const modules = hasCourse ? course.modules : Array.from({ length: 6 }, (_, i) => ({
