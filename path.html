@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="A HACKER C learning path template.">
+  <title>Course Space — HACKER C</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="path.css">
+  <script src="path.js" defer></script>
+</head>
+<body class="path-page">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="index.html" aria-label="HACKER C home">
+        <span class="brand-mark">H<span>C</span></span>
+        <span class="brand-name">HACKER<span>C</span></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <a class="nav-link" href="index.html"><span class="nav-icon">⌂</span> Overview</a>
+        <a class="nav-link active" href="#course-map"><span class="nav-icon">⌘</span> Learning map</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="status-card"><span class="status-dot"></span><div><b>Learning mode</b><small>Build skills. Stay legal.</small></div></div>
+        <div class="side-foot">HACKER C <span>·</span> LEARN WITH PURPOSE</div>
+      </div>
+    </aside>
+
+    <main class="main-content path-main">
+      <header class="topbar">
+        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">☰</button>
+        <div class="breadcrumb"><a href="index.html">LEARNING SPACE</a><span>/</span><b id="breadcrumb-title">COURSE SPACE 01</b></div>
+        <div class="top-right"><span class="live-pill"><i></i> TEMPLATE PREVIEW</span><div class="avatar">C</div></div>
+      </header>
+
+      <section class="path-hero">
+        <div class="path-hero-copy">
+          <a class="back-link" href="index.html">← ALL COURSE SPACES</a>
+          <div class="path-kicker"><span class="kicker-dot"></span><span id="slot-label">COURSE SPACE 01</span><span>·</span> YOUR LEARNING MAP</div>
+          <h1 id="course-title">Your course <strong>title</strong></h1>
+          <p id="course-description">Your course overview will appear here when you provide the course material. This page is the reusable structure for the learning experience.</p>
+          <div class="path-tags"><span>SELF-PACED STRUCTURE</span><span>YOUR COURSE CONTENT</span><span>PROGRESS TRACKING</span></div>
+        </div>
+        <div class="path-progress-card">
+          <div class="progress-card-top"><span>COURSE PROGRESS</span><span class="progress-state">NOT STARTED</span></div>
+          <div class="progress-number"><strong id="progress-percent">0%</strong><span id="progress-count">0 modules completed</span></div>
+          <div class="progress-track"><span id="progress-fill"></span></div>
+          <div class="progress-foot"><span>MODULES</span><b id="module-total">6 PLACEHOLDER NODES</b></div>
+        </div>
+      </section>
+
+      <section class="map-section" id="course-map">
+        <div class="map-heading">
+          <div>
+            <div class="section-kicker">THE COURSE JOURNEY</div>
+            <h2>Your <span>learning map</span></h2>
+            <p>Each node will represent a module in your course. The final number and order of modules will follow your outline.</p>
+          </div>
+          <div class="map-legend" aria-label="Map status legend">
+            <span><i class="legend-ready"></i> Preview node</span>
+            <span><i class="legend-locked"></i> Locked</span>
+            <span><i class="legend-done"></i> Completed</span>
+          </div>
+        </div>
+
+        <div class="module-map-wrap">
+          <div class="map-topline"><span>COURSE ROADMAP</span><span id="map-caption">STRUCTURE PREVIEW · NOT A REAL COURSE</span></div>
+          <div class="module-grid" id="module-map" aria-label="Course module map"></div>
+          <div class="map-bottom-note"><span class="note-symbol">i</span><span><b>Course content hasn't been added yet.</b> Select the first node to preview the lesson-page layout. Your own lesson titles and material will replace these placeholders.</span></div>
+        </div>
+      </section>
+
+      <section class="lesson-preview" id="lesson-panel" hidden>
+        <div class="lesson-preview-heading">
+          <div><div class="section-kicker">LESSON EXPERIENCE</div><div class="lesson-index" id="lesson-index">MODULE 01 / CONTENT PENDING</div><h2 id="lesson-title">Your lesson title</h2></div>
+          <button class="lesson-close" id="close-lesson" type="button">Close preview ×</button>
+        </div>
+        <div class="lesson-preview-layout">
+          <article class="lesson-preview-main">
+            <div class="lesson-placeholder-banner"><span class="placeholder-icon">＋</span><div><b>This is the lesson page structure.</b><p>There is no lesson text here yet. When you send your course, I'll place your actual material into this layout.</p></div></div>
+            <div class="lesson-block">
+              <div class="block-number">01</div><div><div class="block-kicker">LEARNING OBJECTIVE</div><h3>What the learner should understand</h3><p>Your lesson objectives will be displayed here, based on the outcomes in your course material.</p></div>
+            </div>
+            <div class="lesson-block">
+              <div class="block-number">02</div><div><div class="block-kicker">LESSON MATERIAL</div><h3>Explanation and learning resources</h3><p>This area can hold structured text, illustrations, diagrams, video, code examples, downloadable resources or other material your course requires.</p></div>
+            </div>
+            <div class="lesson-block">
+              <div class="block-number">03</div><div><div class="block-kicker">PRACTICE</div><h3>Activities and practical tasks</h3><p>Exercises and activities will be placed here where they are part of your course.</p></div>
+            </div>
+            <div class="lesson-block">
+              <div class="block-number">04</div><div><div class="block-kicker">KNOWLEDGE CHECK</div><h3>Quiz or assessment</h3><p>Questions, feedback and completion rules will be configured from the assessment material you provide.</p></div>
+            </div>
+          </article>
+          <aside class="lesson-preview-side">
+            <div class="side-info-card"><span class="aside-label">LESSON STATUS</span><b>Waiting for content</b><p>This lesson becomes active when its actual content has been added.</p></div>
+            <div class="side-info-card"><span class="aside-label">COURSE STRUCTURE</span><b>Flexible lesson components</b><p>Not every lesson needs the same combination of text, media, practical work or quizzes.</p></div>
+            <div class="safe-practice-note"><span>✓</span><p>Where a course includes security exercises, we'll keep the activities within legal, authorised practice environments.</p></div>
+          </aside>
+        </div>
+      </section>
+
+      <footer><span>© 2026 HACKER C</span><span>KNOWLEDGE · PRACTICE · RESPONSIBILITY</span></footer>
+    </main>
+  </div>
+</body>
+</html>
