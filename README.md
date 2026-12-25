@@ -20,9 +20,15 @@ The current version is the platform framework and local course-creation workspac
 
 ## Run locally
 
-Open `index.html` in a browser. No build tools or backend are required for this frontend preview.
+No build tools or backend are required for this frontend preview. For the most reliable browser storage across pages, run a local static server from the project folder:
 
-Open `manage.html` to create a course. Select a course space, enter a title, add modules, and edit each module. Save the course, then return to the homepage and open that course space.
+```powershell
+py -m http.server 8000
+```
+
+Then open `http://localhost:8000` in your browser. You can also open `index.html` directly, but browser storage behaviour for local files can vary.
+
+Open `manage.html` from the Course manager link to create a course. Select a course space, enter a title, add modules, and edit each module. Save the course, then return to the homepage and open that course space.
 
 ## Browser storage limitation
 
