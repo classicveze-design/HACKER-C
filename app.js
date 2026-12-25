@@ -44,9 +44,10 @@ modal.addEventListener("click", event => { if (event.target === modal) closePath
 document.addEventListener("keydown", event => { if (event.key === "Escape") closePath(); });
 document.getElementById("start-path").addEventListener("click", () => {
   if (!selectedPath) return;
+  if (selectedPath === "linux") { window.location.href = "linux.html"; return; }
   const path = paths[selectedPath];
   const note = document.querySelector(".modal-note");
-  note.textContent = "You're viewing the " + path.title + " path. The lesson content is the next build stage; this preview does not mark lessons as completed.";
+  note.textContent = path.title + " is outlined in the learning map. Its full course will be built after Linux Foundations.";
 });
 document.getElementById("menu-toggle").addEventListener("click", () => document.getElementById("sidebar").classList.toggle("show"));
 document.querySelectorAll(".nav-link").forEach(link => link.addEventListener("click", () => document.getElementById("sidebar").classList.remove("show")));
