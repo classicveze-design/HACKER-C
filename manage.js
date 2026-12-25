@@ -5,6 +5,7 @@
   const STORAGE_KEY = "hackerc-user-courses-v1";
   const $ = id => document.getElementById(id);
   let registry = readRegistry();
+  let workingCourses = clone(registry);
   let currentSlot = 1;
   let draftCourse = blankCourse();
   let selectedModuleIndex = null;
@@ -69,7 +70,7 @@
     let used = 0;
 
     for (let slot = 1; slot <= MAX_SLOTS; slot += 1) {
-      const saved = registry[slot] ? normaliseCourse(registry[slot]) : blankCourse();
+      const saved = workingCourses[slot] ? normaliseCourse(workingCourses[slot]) : blankCourse();
       const displayCourse = slot === currentSlot && currentCourseHasData(draftCourse) ? draftCourse : saved;
       const hasData = currentCourseHasData(displayCourse);
       if (hasData) used += 1;
@@ -97,10 +98,37 @@
     $("course-count").textContent = used + " / " + MAX_SLOTS;
   }
 
-  function loadSlot(slot) {
-    if (selectedModuleIndex !== null) applyModuleForm(false);
+  function captureCourseDraft() {
+    if (selectedModuleIndex !== null && draftCourse.modules[selectedModuleIndex]) {
+      const module = draftCourse.modules[selectedModuleIndex];
+      module.title = $("module-title").value.trim();
+      module.subtitle = $("module-subtitle").value.trim();
+      module.objectives = $("module-objectives").value.split("\\n").map(value => value.trim()).filter(Boolean);
+      const lessonText = $("module-content").value.trim();
+      module.sections = lessonText ? [{ type: "text", title: "Lesson material", body: lessonText }] : [];
+      const activityTitle = $("activity-title").value.trim();
+      const activityDescription = $("activity-description").value.trim();
+      module.activities = activityTitle || activityDescription ? [{ title: activityTitle || "Practice activity", description: activityDescription }] : [];
+      const question = $("quiz-question").value.trim();
+      const options = $("quiz-options").value.split("\\n").map(value => value.trim()).filter(Boolean);
+      const answerIndex = Number($("quiz-answer").value) - 1;
+      if (question && options.length >= 2 && Number.isInteger(answerIndex) && answerIndex >= 0 && answerIndex < options.length) {
+        module.quiz = { question, options, answerIndex, explanation: $("quiz-explanation").value.trim() };
+      } else if (!question) {
+        module.quiz = null;
+      }
+    }
+    draftCourse.title = $("course-title").value.trim();
+    draftCourse.description = $("course-description").value.trim();
+    draftCourse.level = $("course-level").value;
+    draftCourse.status = $("course-status").value;
+    workingCourses[currentSlot] = clone(draftCourse);
+  }
+
+  function loadSlot(slot, capturePrevious = false) {
+    if (capturePrevious) captureCourseDraft();
     currentSlot = slot;
-    draftCourse = registry[slot] ? normaliseCourse(clone(registry[slot])) : blankCourse();
+    draftCourse = workingCourses[slot] ? normaliseCourse(clone(workingCourses[slot])) : blankCourse();
     selectedModuleIndex = null;
     $("course-title").value = draftCourse.title;
     $("course-description").value = draftCourse.description;
@@ -264,6 +292,7 @@
     }
 
     registry[currentSlot] = clone(draftCourse);
+    workingCourses[currentSlot] = clone(draftCourse);
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(registry));
       window.HACKER_C_COURSES = registry;
@@ -322,13 +351,14 @@
     }
     if (!window.confirm("Delete the saved course in Space " + String(currentSlot).padStart(2, "0") + "? This also removes its local saved course content.")) return;
     delete registry[currentSlot];
+    delete workingCourses[currentSlot];
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(registry));
       localStorage.removeItem("hackerc-course-progress-v1-slot-" + currentSlot);
     } catch {
       // Reset the editor even if the browser blocks storage.
     }
-    loadSlot(currentSlot);
+    loadSlot(currentSlot, false);
     setFeedback("Course deleted from this browser.", "success");
   }
 
@@ -374,6 +404,7 @@
         currentSlot = Number(parsed.slot);
       }
       draftCourse = normaliseCourse(imported);
+      workingCourses[currentSlot] = clone(draftCourse);
       selectedModuleIndex = null;
       $("course-title").value = draftCourse.title;
       $("course-description").value = draftCourse.description;
@@ -397,7 +428,7 @@
     const button = event.target.closest("[data-slot]");
     if (!button) return;
     const nextSlot = Number(button.dataset.slot);
-    if (nextSlot !== currentSlot) loadSlot(nextSlot);
+    if (nextSlot !== currentSlot) loadSlot(nextSlot, true);
   });
 
   $("module-list").addEventListener("click", event => {
