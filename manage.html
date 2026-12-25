@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="Manage HACKER C courses and learning modules.">
+  <title>Course Manager — HACKER C</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="manage.css">
+  <script src="manage.js" defer></script>
+</head>
+<body class="manage-page">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="index.html" aria-label="HACKER C home">
+        <span class="brand-mark">H<span>C</span></span>
+        <span class="brand-name">HACKER<span>C</span></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <a class="nav-link" href="index.html"><span class="nav-icon">⌂</span> Overview</a>
+        <a class="nav-link active" href="manage.html"><span class="nav-icon">▤</span> Course manager</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="status-card"><span class="status-dot"></span><div><b>Creator workspace</b><small>Manage your own material.</small></div></div>
+        <div class="side-foot">HACKER C <span>·</span> BUILD YOUR CURRICULUM</div>
+      </div>
+    </aside>
+
+    <main class="main-content manage-main">
+      <header class="topbar">
+        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">☰</button>
+        <div class="breadcrumb"><a href="index.html">LEARNING SPACE</a><span>/</span><b>COURSE MANAGER</b></div>
+        <div class="top-right"><span class="live-pill"><i></i> CREATOR MODE</span><div class="avatar">C</div></div>
+      </header>
+
+      <section class="manage-hero">
+        <div class="manage-hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> CONTENT WORKSPACE</div>
+          <h1>Build your <span>courses.</span></h1>
+          <p>Create a course, arrange its modules, write lessons and add optional knowledge checks. Your material is yours; the platform provides the structure.</p>
+          <div class="local-note"><span>i</span><div><b>Local draft storage</b><small>Changes are saved in this browser only. Export your course JSON to keep a backup or move it to another device.</small></div></div>
+        </div>
+        <div class="manage-hero-art"><div class="art-grid"></div><div class="stack-card stack-back"></div><div class="stack-card stack-mid"></div><div class="stack-card stack-front"><span>HC / COURSE BUILDER</span><b>YOUR<br>CONTENT<span>_</span></b><i>01 — CREATE</i><i>02 — STRUCTURE</i><i>03 — PUBLISH</i></div></div>
+      </section>
+
+      <section class="manager-workspace">
+        <aside class="course-sidebar">
+          <div class="panel-heading"><div><div class="section-kicker">YOUR LIBRARY</div><h2>Course spaces</h2></div><span class="course-count" id="course-count">0 / 6</span></div>
+          <p class="panel-description">Choose a space to create or edit its course.</p>
+          <div class="slot-list" id="slot-list"></div>
+          <div class="storage-status"><span class="storage-dot"></span><div><b id="storage-label">Browser storage ready</b><small id="storage-detail">Drafts stay on this device.</small></div></div>
+        </aside>
+
+        <section class="editor-panel">
+          <div class="editor-topline"><div><div class="section-kicker">COURSE SETTINGS</div><h2 id="editor-heading">Create your first course</h2></div><span class="editor-slot" id="editor-slot">SPACE 01</span></div>
+
+          <div class="course-fields">
+            <label class="field full"><span>Course title</span><input id="course-title" type="text" maxlength="90" placeholder="Enter your course name"></label>
+            <label class="field full"><span>Course overview</span><textarea id="course-description" rows="3" maxlength="500" placeholder="What will learners study in this course?"></textarea></label>
+            <label class="field"><span>Level</span><select id="course-level"><option value="ALL LEVELS">All levels</option><option value="BEGINNER">Beginner</option><option value="INTERMEDIATE">Intermediate</option><option value="ADVANCED">Advanced</option></select></label>
+            <label class="field"><span>Course status</span><select id="course-status"><option value="DRAFT">Draft</option><option value="READY">Ready for learners</option></select></label>
+          </div>
+
+          <div class="module-editor-head">
+            <div><div class="section-kicker">LEARNING STRUCTURE</div><h3>Course modules <span id="module-total">0</span></h3><p>Modules become the connected nodes in the learner's map.</p></div>
+            <button class="add-module-button" id="add-module" type="button"><span>＋</span> Add module</button>
+          </div>
+
+          <div class="module-builder">
+            <div class="module-list-panel">
+              <div class="module-list-label">MODULE ORDER <span>DRAG ORDER COMES LATER</span></div>
+              <div class="module-list" id="module-list"><div class="empty-modules">No modules yet. Add the first module to begin.</div></div>
+            </div>
+            <div class="lesson-form-panel" id="lesson-form-panel">
+              <div class="no-module-selected"><div class="empty-icon">＋</div><h3>Your lesson editor</h3><p>Add a module, then select it to edit its title, objectives, lesson material, activities and optional quiz.</p></div>
+              <div id="lesson-form" hidden>
+                <div class="lesson-form-heading"><div><div class="section-kicker">MODULE EDITOR</div><h3 id="module-editor-title">Module 01</h3></div><button class="delete-module" id="delete-module" type="button">Delete module</button></div>
+                <div class="module-fields">
+                  <label class="field full"><span>Module / lesson title</span><input id="module-title" type="text" maxlength="120" placeholder="e.g. Introduction to the topic"></label>
+                  <label class="field full"><span>Short introduction</span><textarea id="module-subtitle" rows="2" maxlength="300" placeholder="A short summary learners see when they open this module."></textarea></label>
+                  <label class="field full"><span>Learning objectives <small>One objective per line</small></span><textarea id="module-objectives" rows="3" placeholder="Understand ...&#10;Explain ...&#10;Identify ..."></textarea></label>
+                  <label class="field full"><span>Lesson material</span><textarea id="module-content" rows="10" placeholder="Write or paste the lesson material here. Keep the original structure where possible."></textarea></label>
+                  <div class="field-divider"><span>PRACTICE ACTIVITY (OPTIONAL)</span></div>
+                  <label class="field full"><span>Activity title</span><input id="activity-title" type="text" maxlength="120" placeholder="Optional activity name"></label>
+                  <label class="field full"><span>Activity instructions</span><textarea id="activity-description" rows="3" placeholder="What should the learner do?"></textarea></label>
+                  <div class="field-divider"><span>KNOWLEDGE CHECK (OPTIONAL)</span></div>
+                  <label class="field full"><span>Quiz question</span><textarea id="quiz-question" rows="2" placeholder="Enter a question. Leave blank if this lesson has no quiz."></textarea></label>
+                  <label class="field full"><span>Answer options <small>One option per line; at least two</small></span><textarea id="quiz-options" rows="4" placeholder="Option A&#10;Option B&#10;Option C"></textarea></label>
+                  <label class="field"><span>Correct option number</span><input id="quiz-answer" type="number" min="1" step="1" placeholder="e.g. 2"></label>
+                  <label class="field"><span>Answer explanation</span><input id="quiz-explanation" type="text" maxlength="300" placeholder="Optional explanation"></label>
+                </div>
+                <div class="module-save-row"><span id="module-save-hint">Changes are held in this editor until you save the course.</span><button class="save-module-button" id="save-module" type="button">Apply module changes</button></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="course-actions">
+            <div class="course-actions-left"><button class="danger-button" id="delete-course" type="button">Delete course</button></div>
+            <div class="course-actions-right"><button class="secondary-button" id="export-course" type="button">Export JSON ↓</button><button class="primary-button save-course-button" id="save-course" type="button">Save course <span>✓</span></button></div>
+          </div>
+          <div class="editor-feedback" id="editor-feedback" role="status" aria-live="polite"></div>
+        </section>
+      </section>
+
+      <section class="transfer-panel">
+        <div><div class="section-kicker">MOVE YOUR WORK</div><h3>Import or back up a course</h3><p>Import a course JSON file created by HACKER C, or export your current course so you can keep a copy and move it to another browser later.</p></div>
+        <label class="import-button">Import course JSON <input id="import-file" type="file" accept=".json,application/json"></label>
+      </section>
+
+      <footer><span>© 2026 HACKER C</span><span>YOUR COURSES · YOUR MATERIAL · YOUR STRUCTURE</span></footer>
+    </main>
+  </div>
+</body>
+</html>
