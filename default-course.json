@@ -1,0 +1,78 @@
+{
+  "slot": 1,
+  "course": {
+    "title": "I Know the OS",
+    "description": "A structured introduction to operating systems, Kali Linux, Linux and networking commands, and Bash scripting. Lesson content is ready for you to add.",
+    "level": "BEGINNER",
+    "status": "READY",
+    "modules": [
+      {
+        "title": "Introduction",
+        "subtitle": "",
+        "objectives": [],
+        "sections": [],
+        "activities": [],
+        "resources": [],
+        "quiz": null
+      },
+      {
+        "title": "Installation",
+        "subtitle": "",
+        "objectives": [],
+        "sections": [],
+        "activities": [],
+        "resources": [],
+        "quiz": null
+      },
+      {
+        "title": "Overview of Kali Linux",
+        "subtitle": "",
+        "objectives": [],
+        "sections": [],
+        "activities": [],
+        "resources": [],
+        "quiz": null
+      },
+      {
+        "title": "Basic Linux Commands",
+        "subtitle": "",
+        "objectives": [],
+        "sections": [],
+        "activities": [],
+        "resources": [],
+        "quiz": null
+      },
+      {
+        "title": "Common Networking Commands",
+        "subtitle": "",
+        "objectives": [],
+        "sections": [],
+        "activities": [],
+        "resources": [],
+        "quiz": null
+      },
+      {
+        "title": "Getting Ready for Scripting",
+        "subtitle": "",
+        "objectives": [],
+        "sections": [],
+        "activities": [],
+        "resources": [],
+        "quiz": null
+      },
+      {
+        "title": "IP Sweeping Bash Script",
+        "subtitle": "",
+        "objectives": [],
+        "sections": [],
+        "activities": [],
+        "resources": [],
+        "quiz": null
+      }
+    ],
+    "test": {
+      "title": "Course Test",
+      "questions": []
+    }
+  }
+}

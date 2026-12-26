@@ -11,7 +11,7 @@
   let selectedModuleIndex = null;
 
   function blankCourse() {
-    return { title: "", description: "", level: "ALL LEVELS", status: "DRAFT", modules: [] };
+    return { title: "", description: "", level: "ALL LEVELS", status: "DRAFT", modules: [], test: { title: "Course Test", questions: [] } };
   }
 
   function clone(value) {
@@ -45,6 +45,9 @@
       description: typeof safe.description === "string" ? safe.description : "",
       level: typeof safe.level === "string" ? safe.level : "ALL LEVELS",
       status: safe.status === "READY" ? "READY" : "DRAFT",
+      test: safe.test && typeof safe.test === "object"
+        ? safe.test
+        : { title: "Course Test", questions: [] },
       modules: Array.isArray(safe.modules) ? safe.modules.map(module => {
         const item = module && typeof module === "object" ? module : {};
         return {
@@ -268,7 +271,7 @@
     }
   }
 
-  function saveCourse() {
+  async function saveCourse() {
     if (selectedModuleIndex !== null && !applyModuleForm()) return;
     draftCourse.title = $("course-title").value.trim();
     draftCourse.description = $("course-description").value.trim();
@@ -303,6 +306,24 @@
       renderSlots();
     } catch {
       setFeedback("Browser storage is full or unavailable. Export the course JSON to keep your work.", "error");
+    }
+
+    try {
+      const response = await fetch(`/api/courses/${currentSlot}`, {
+        method: "PUT",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(draftCourse)
+      });
+      if (response.ok) {
+        setFeedback("Course saved to the server and this browser.", "success");
+      } else {
+        const data = await response.json();
+        if (response.status === 401) setFeedback("Sign in to publish this course to the server.", "error");
+        else setFeedback(data.error || "Unable to save the course to the server.", "error");
+      }
+    } catch {
+      setFeedback("Server unavailable. The course remains saved in this browser.", "error");
     }
   }
 
@@ -358,6 +379,7 @@
     } catch {
       // Reset the editor even if the browser blocks storage.
     }
+    fetch(`/api/courses/${currentSlot}`, { method: "DELETE", credentials: "same-origin" }).catch(() => {});
     loadSlot(currentSlot, false);
     setFeedback("Course deleted from this browser.", "success");
   }
@@ -473,5 +495,19 @@
     $("storage-detail").textContent = "Use Export JSON to keep course drafts.";
   }
 
-  loadSlot(1);
+  async function loadServerCourses() {
+    try {
+      const response = await fetch("/api/courses", { credentials: "same-origin" });
+      if (!response.ok) return;
+      const data = await response.json();
+      registry = { ...registry, ...(data.courses || {}) };
+      workingCourses = clone(registry);
+      window.HACKER_C_COURSES = registry;
+      loadSlot(1);
+    } catch {
+      loadSlot(1);
+    }
+  }
+
+  loadServerCourses();
 })();

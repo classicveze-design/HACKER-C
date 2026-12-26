@@ -3,96 +3,75 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#07111f">
-  <meta name="description" content="A HACKER C learning path template.">
-  <title>Course Space — HACKER C</title>
+  <meta name="theme-color" content="#07101f">
+  <meta name="description" content="HACKER C structured cybersecurity course interface.">
+  <title>Course — HACKER C</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="path.css">
+  <link rel="stylesheet" href="course.css">
   <script src="course-data.js" defer></script>
   <script src="path.js" defer></script>
+  <script src="auth.js" defer></script>
 </head>
-<body class="path-page">
-  <div class="app-shell">
-    <aside class="sidebar" id="sidebar">
-      <a class="brand" href="index.html" aria-label="HACKER C home">
-        <span class="brand-mark">H<span>C</span></span>
-        <span class="brand-name">HACKER<span>C</span></span>
-      </a>
-      <div class="side-label">WORKSPACE</div>
-      <nav class="side-nav" aria-label="Main navigation">
-        <a class="nav-link" href="index.html"><span class="nav-icon">⌂</span> Overview</a>
-        <a class="nav-link active" href="#course-map"><span class="nav-icon">⌘</span> Learning map</a><a class="nav-link" href="manage.html"><span class="nav-icon">✎</span> Course manager</a>
-      </nav>
-      <div class="sidebar-bottom">
-        <div class="status-card"><span class="status-dot"></span><div><b>Learning mode</b><small>Build skills. Stay legal.</small></div></div>
-        <div class="side-foot">HACKER C <span>·</span> LEARN WITH PURPOSE</div>
+<body class="course-app">
+  <div class="course-shell" id="course-shell">
+    <header class="course-topbar">
+      <button class="course-back" id="course-back" type="button" aria-label="Go back">←</button>
+      <h1 id="course-title">Course</h1>
+      <div class="course-progress-ring" id="course-progress-ring"><span id="course-progress-percent">0%</span></div>
+    </header>
+
+    <nav class="course-tabs" aria-label="Course sections">
+      <button class="course-tab active" type="button" data-tab="index">Index</button>
+      <button class="course-tab" type="button" data-tab="description">Description</button>
+    </nav>
+
+    <main class="course-index" id="course-index" aria-label="Course index">
+      <div class="course-lesson-list" id="course-lesson-list"></div>
+      <button class="course-special-card test-card" id="course-test" type="button">
+        <span class="special-card-icon">✓</span>
+        <span><b>8. Test</b><small><i>◷</i> Complete all lessons to unlock</small></span>
+      </button>
+      <button class="course-special-card certificate-card" id="course-certificate" type="button">
+        <span class="special-card-icon">★</span>
+        <span><b>Certificate</b><small>Complete the course to unlock</small></span>
+      </button>
+    </main>
+
+    <main class="course-description" id="course-description" hidden>
+      <div class="description-hero">
+        <span class="description-kicker">HACKER C COURSE</span>
+        <h2 id="description-title">Course description</h2>
+        <p id="description-copy">Course details will appear here.</p>
       </div>
-    </aside>
-
-    <main class="main-content path-main">
-      <header class="topbar">
-        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">☰</button>
-        <div class="breadcrumb"><a href="index.html">LEARNING SPACE</a><span>/</span><b id="breadcrumb-title">COURSE SPACE 01</b></div>
-        <div class="top-right"><span class="live-pill"><i></i> TEMPLATE PREVIEW</span><div class="avatar">C</div></div>
-      </header>
-
-      <section class="path-hero">
-        <div class="path-hero-copy">
-          <a class="back-link" href="index.html">← ALL COURSE SPACES</a>
-          <div class="path-kicker"><span class="kicker-dot"></span><span id="slot-label">COURSE SPACE 01</span><span>·</span> YOUR LEARNING MAP</div>
-          <h1 id="course-title">Your course <strong>title</strong></h1>
-          <p id="course-description">Your course overview will appear here when you provide the course material. This page is the reusable structure for the learning experience.</p>
-          <div class="path-tags"><span>SELF-PACED STRUCTURE</span><span>YOUR COURSE CONTENT</span><span>PROGRESS TRACKING</span></div>
-        </div>
-        <div class="path-progress-card">
-          <div class="progress-card-top"><span>COURSE PROGRESS</span><span class="progress-state">NOT STARTED</span></div>
-          <div class="progress-number"><strong id="progress-percent">0%</strong><span id="progress-count">0 modules completed</span></div>
-          <div class="progress-track"><span id="progress-fill"></span></div>
-          <div class="progress-foot"><span>MODULES</span><b id="module-total">6 PLACEHOLDER NODES</b></div>
-        </div>
-      </section>
-
-      <section class="map-section" id="course-map">
-        <div class="map-heading">
-          <div>
-            <div class="section-kicker">THE COURSE JOURNEY</div>
-            <h2>Your <span>learning map</span></h2>
-            <p>Each node will represent a module in your course. The final number and order of modules will follow your outline.</p>
-          </div>
-          <div class="map-legend" aria-label="Map status legend">
-            <span><i class="legend-ready"></i> Preview node</span>
-            <span><i class="legend-locked"></i> Locked</span>
-            <span><i class="legend-done"></i> Completed</span>
-          </div>
-        </div>
-
-        <div class="module-map-wrap">
-          <div class="map-topline"><span>COURSE ROADMAP</span><span id="map-caption">STRUCTURE PREVIEW · NOT A REAL COURSE</span></div>
-          <div class="module-grid" id="module-map" aria-label="Course module map"></div>
-          <div class="map-bottom-note"><span class="note-symbol">i</span><span><b>Course content hasn't been added yet.</b> Select the first node to preview the lesson-page layout. Your own lesson titles and material will replace these placeholders.</span></div>
-        </div>
-      </section>
-
-      <section class="lesson-preview" id="lesson-panel" hidden>
-        <div class="lesson-preview-heading">
-          <div><div class="section-kicker">LESSON EXPERIENCE</div><div class="lesson-index" id="lesson-index">MODULE 01 / CONTENT PENDING</div><h2 id="lesson-title">Your lesson title</h2></div>
-          <button class="lesson-close" id="close-lesson" type="button">Close preview ×</button>
-        </div>
-        <div class="lesson-preview-layout">
-          <article class="lesson-preview-main"><div id="lesson-content"></div></article>
-          <aside class="lesson-preview-side">
-            <div class="side-info-card"><span class="aside-label">LESSON STATUS</span><b id="lesson-side-status">Waiting for content</b><p>This lesson becomes active when its actual content has been added.</p></div>
-            <div class="side-info-card"><span class="aside-label">COURSE STRUCTURE</span><b>Flexible lesson components</b><p>Not every lesson needs the same combination of text, media, practical work or quizzes.</p></div>
-            <div class="safe-practice-note"><span>✓</span><p>Where a course includes security exercises, we'll keep the activities within legal, authorised practice environments.</p></div>
-          </aside>
-        </div>
-      </section>
-
-      <footer><span>© 2026 HACKER C</span><span>KNOWLEDGE · PRACTICE · RESPONSIBILITY</span></footer>
+      <div class="description-meta">
+        <div><span>LEVEL</span><b id="description-level">ALL LEVELS</b></div>
+        <div><span>LESSONS</span><b id="description-count">0</b></div>
+        <div><span>FORMAT</span><b>SELF-PACED</b></div>
+      </div>
     </main>
   </div>
+
+  <section class="lesson-reader" id="lesson-reader" hidden>
+    <header class="lesson-reader-top">
+      <button class="lesson-reader-close" id="lesson-reader-close" type="button" aria-label="Close lesson">×</button>
+      <div class="lesson-progress-track"><span id="lesson-progress-fill"></span></div>
+    </header>
+    <div class="lesson-reader-content" id="lesson-reader-content"></div>
+    <footer class="lesson-reader-footer">
+      <button class="lesson-next-button" id="lesson-next" type="button">Next <span>→</span></button>
+    </footer>
+  </section>
+
+  <section class="quiz-overlay" id="quiz-overlay" hidden>
+    <header class="quiz-overlay-top">
+      <button class="quiz-close" id="quiz-close" type="button" aria-label="Close quiz">×</button>
+      <div class="lesson-progress-track"><span id="quiz-progress-fill"></span></div>
+    </header>
+    <div class="quiz-overlay-content" id="quiz-overlay-content"></div>
+  </section>
 </body>
 </html>
